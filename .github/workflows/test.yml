@@ -69,3 +69,18 @@ jobs:
         with:
           name: rspec-results-${{ strategy.job-index }}
           path: tmp/test-results
+
+  # Stable required-check name. The main ruleset requires a check named exactly `test`, but the
+  # matrix jobs above report as `test (<gemfile>)`, so `test` never reported and PRs to main sat
+  # on "Expected - Waiting for status to be reported". This job reports as `test` and passes only
+  # if every matrix leg passed, so adding or removing a Rails leg never needs a ruleset change.
+  test-gate:
+    name: test
+    needs: test
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every matrix leg to pass
+        run: |
+          echo "matrix result: ${{ needs.test.result }}"
+          [ "${{ needs.test.result }}" = "success" ]
