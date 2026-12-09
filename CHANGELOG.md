@@ -5,6 +5,7 @@
 * Dev dependencies: rspec-rails 8, selenium-webdriver 4 (Selenium Manager) with headless Chrome; removed the webdrivers gem; capybara 3.40; font-awesome-rails 4.7.0.9
 * `haml ~> 5.2` is now a declared runtime dependency (components call Haml 5's `init_haml_helpers`; Haml 6+ removed it)
 * GitHub Actions test workflow runs a Rails 7.2 / 8.1 matrix
+* `publisher/` (S3 asset publisher) upgraded to Rails 8.1 (NFG-4832): Rails `~> 8.1.0`, Ruby 3.4.2, `json < 3` (execjs 2.7 is incompatible with json 3.x), `cache_classes` → `enable_reloading`; `load_defaults 5.2` unchanged; precompiled output identical to the Rails 7.2 build
 ##  7.3.0
 * Updates theme colors for accessibility (WCAG contrast): refreshes the blue (primary) scale, primary blue, and red; updates app icon / favicon tile colors to `#006DA8`.
 * Restricts secondary buttons to text-primary color and primary buttons to the primary color; updates nav colors and active/hover nav states.
